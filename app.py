@@ -36,19 +36,25 @@ if uploaded_file is not None:
     st.image(image, caption="Uploaded Image", width=350)
 
     # Prepare image
-    image = image.resize((180, 180))
-    image_array = np.array(image)
-    image_array = np.expand_dims(image_array, axis=0)
+    image = image.convert("RGB")
+image = image.resize((180, 180))
+
+image_array = np.array(image, dtype=np.float32)
+image_array = np.expand_dims(image_array, axis=0)
+
+prediction = model.predict(image_array)
+
+print("Prediction scores:", prediction[0])
 
     # Make prediction
-    prediction = model.predict(image_array)
+prediction = model.predict(image_array)
 
-    predicted_index = np.argmax(prediction[0])
-    predicted_class = class_names[predicted_index]
-    confidence = np.max(prediction[0]) * 100
+predicted_index = np.argmax(prediction[0])
+predicted_class = class_names[predicted_index]
+confidence = np.max(prediction[0]) * 100
 
-    st.success("Classification Complete!")
+st.success("Classification Complete!")
 
-    st.subheader("Predicted Category: " + predicted_class.title())
+st.subheader("Predicted Category: " + predicted_class.title())
 
-    st.write(f"Prediction Confidence: {confidence:.2f}%")
+st.write(f"Prediction Confidence: {confidence:.2f}%")
