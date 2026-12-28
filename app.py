@@ -54,3 +54,9 @@ if uploaded_file is not None:
     predicted_class = class_names[np.argmax(prediction)]
 
     st.success(f"Predicted Class: {predicted_class}")
+
+    st.subheader("Prediction Confidence")
+
+    for i, name in enumerate(class_names):
+        confidence = float(prediction[0][i]) * 100
+        st.write(f"{name}: {confidence:.2f}%")
