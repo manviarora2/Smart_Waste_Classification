@@ -30,18 +30,27 @@ uploaded_file = st.file_uploader(
 )
 
 if uploaded_file is not None:
+
     image = Image.open(uploaded_file).convert("RGB")
 
-width, height = image.size
+    width, height = image.size
 
-image = image.crop((
-    int(width * 0.10),
-    int(height * 0.10),
-    int(width * 0.90),
-    int(height * 0.90)
-))
+    image = image.crop((
+        int(width * 0.10),
+        int(height * 0.10),
+        int(width * 0.90),
+        int(height * 0.90)
+    ))
 
-image = image.resize((180, 180))
+    st.image(image, caption="Uploaded Image")
 
-image_array = np.array(image, dtype=np.float32)
-image_array = np.expand_dims(image_array, axis=0)
+    image = image.resize((180, 180))
+
+    image_array = np.array(image, dtype=np.float32)
+    image_array = np.expand_dims(image_array, axis=0)
+
+    prediction = model.predict(image_array)
+
+    predicted_class = class_names[np.argmax(prediction)]
+
+    st.success(f"Predicted Class: {predicted_class}")
